@@ -7,4 +7,6 @@ Inspired by the design philosophy of `systemd-boot, rEFInd and TempleOS`.
 ---
 This project is licensed under the [MIT License](LICENSE).
 
+Since it’s still under development, some things might be missing or a bit odd, but that’s alright—it’s a nice repo! :3
+
 <img width="1017" height="767" alt="image" src="https://github.com/user-attachments/assets/719eeb97-7464-41ee-834f-3bf609cda915" />
