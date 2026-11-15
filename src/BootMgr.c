@@ -10,29 +10,28 @@
 #include <Library/PrintLib.h>
 #include <Library/BaseLib.h>
 
-// TempleOS 16-Color Retro Palette
-STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorCardBg           = { 0x00, 0x00, 0x00, 0x00 }; // Solid Black
-STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorCardBorder       = { 0xAA, 0xAA, 0x00, 0x00 }; // Classic TempleOS Cyan
+STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorCardBg           = { 0x00, 0x00, 0x00, 0x00 };
+STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorCardBorder       = { 0xAA, 0xAA, 0x00, 0x00 };
 
-STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorSelectedBg       = { 0xAA, 0x00, 0x00, 0x00 }; // Classic TempleOS Royal Blue (#0000AA)
-STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorSelectedBorder   = { 0x55, 0xFF, 0xFF, 0x00 }; // Bright TempleOS Yellow (#FFFF55)
-STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorSelectedFg       = { 0x55, 0xFF, 0xFF, 0x00 }; // Bright TempleOS Yellow (#FFFF55)
+STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorSelectedBg       = { 0xAA, 0x00, 0x00, 0x00 };
+STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorSelectedBorder   = { 0x55, 0xFF, 0xFF, 0x00 };
+STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorSelectedFg       = { 0x55, 0xFF, 0xFF, 0x00 };
 
-STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorUnselectedBg     = { 0x00, 0x00, 0x00, 0x00 }; // Solid Black
-STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorUnselectedBorder = { 0xAA, 0xAA, 0x00, 0x00 }; // Classic TempleOS Cyan (#00AAAA)
-STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorUnselectedFg     = { 0xFF, 0xFF, 0xFF, 0x00 }; // Pure White (#FFFFFF)
+STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorUnselectedBg     = { 0x00, 0x00, 0x00, 0x00 };
+STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorUnselectedBorder = { 0xAA, 0xAA, 0x00, 0x00 };
+STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorUnselectedFg     = { 0xFF, 0xFF, 0xFF, 0x00 };
 
-STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorCountdownBg     = { 0x00, 0x00, 0x00, 0x00 }; // Solid Black
-STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorCountdownBorder = { 0x55, 0xFF, 0x55, 0x00 }; // Bright TempleOS Green (#55FF55)
-STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorCountdownFg     = { 0x55, 0xFF, 0x55, 0x00 }; // Bright TempleOS Green (#55FF55)
+STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorCountdownBg     = { 0x00, 0x00, 0x00, 0x00 };
+STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorCountdownBorder = { 0x55, 0xFF, 0x55, 0x00 };
+STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorCountdownFg     = { 0x55, 0xFF, 0x55, 0x00 };
 
-STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorFooterBg        = { 0x00, 0x00, 0x00, 0x00 }; // Solid Black
-STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorFooterBorder    = { 0xFF, 0xFF, 0x55, 0x00 }; // Light Cyan (#55FFFF)
-STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorFooterFg        = { 0xFF, 0xFF, 0xFF, 0x00 }; // Pure White (#FFFFFF)
+STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorFooterBg        = { 0x00, 0x00, 0x00, 0x00 };
+STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorFooterBorder    = { 0xFF, 0xFF, 0x55, 0x00 };
+STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorFooterFg        = { 0xFF, 0xFF, 0xFF, 0x00 };
 
-STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorErrorBg         = { 0x00, 0x00, 0xAA, 0x00 }; // Classic EGA Red (#AA0000)
-STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorErrorBorder     = { 0x55, 0xFF, 0xFF, 0x00 }; // Bright Yellow (#FFFF55)
-STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorErrorFg         = { 0xFF, 0xFF, 0xFF, 0x00 }; // Pure White (#FFFFFF)
+STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorErrorBg         = { 0x00, 0x00, 0xAA, 0x00 };
+STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorErrorBorder     = { 0x55, 0xFF, 0xFF, 0x00 };
+STATIC CONST EFI_GRAPHICS_OUTPUT_BLT_PIXEL mColorErrorFg         = { 0xFF, 0xFF, 0xFF, 0x00 };
 
 STATIC OS_BOOT_ENTRY mOsEntries[MAX_OS_ENTRIES];
 STATIC UINTN         mOsCount = 0;
@@ -68,7 +67,7 @@ GetButtonMetrics (
   LineSpacing = 24 * Scale;
   ItemHeight = CharHeight + 14 * Scale;
   ItemSpacing = 10 * Scale;
-  MaxChars = 17; // Minimum width: "Firmware Settings"
+  MaxChars = 17;
 
   for (Index = 0; Index < mOsCount; Index++) {
     Len = StrLen (mOsEntries[Index].Name);
@@ -77,7 +76,6 @@ GetButtonMetrics (
     }
   }
 
-  // TempleOS brackets "==> [ %s ] <==" add 14 characters
   ItemWidth = (MaxChars + 14) * CharWidth + 24 * Scale;
   if (ItemWidth < 34 * CharWidth + 24 * Scale) {
     ItemWidth = 34 * CharWidth + 24 * Scale;
@@ -150,7 +148,6 @@ RenderMenuItem (
     UnicodeSPrint (Buffer, sizeof (Buffer), L"    [ %s ]    ", mOsEntries[Index].Name);
   }
 
-  // Restore wallpaper background behind button before drawing card
   GraphicsRestoreRegion (
     ItemX,
     ItemY,
@@ -158,7 +155,6 @@ RenderMenuItem (
     ItemHeight
     );
 
-  // Card background
   GraphicsFillRect (
     ItemX,
     ItemY,
@@ -167,7 +163,6 @@ RenderMenuItem (
     BgColor
     );
 
-  // Retro border: double outline when selected, crisp outline when unselected
   if (Selected) {
     GraphicsDrawDoubleBorder (
       ItemX,
@@ -188,7 +183,6 @@ RenderMenuItem (
       );
   }
 
-  // Center button text horizontally within the card
   {
     UINTN TextLen;
     UINTN TextWidth;
@@ -243,7 +237,6 @@ RenderMenu (
   CharWidth = 8 * Scale;
   CharHeight = 16 * Scale;
 
-  // Draw full-screen wallpaper covering entire display
   GraphicsDrawWallpaper ();
 
   GetButtonMetrics (
@@ -257,11 +250,9 @@ RenderMenu (
     &ItemX
     );
 
-  // Calculate dynamic logo size and position strictly scaled to screen size
   MarginTop = 16 * Scale;
   MarginBottom = 16 * Scale;
 
-  // Symmetrically size logo: up to 38% of screen width, perfectly fitting above menu buttons
   MaxLogoW = (ScreenWidth * 38) / 100;
   if (Item0Y > (MarginTop + MarginBottom)) {
     MaxLogoH = Item0Y - MarginTop - MarginBottom;
@@ -271,7 +262,6 @@ RenderMenu (
     LogoCenterY = Item0Y / 2;
   }
 
-  // Preserve 640:482 aspect ratio (Temple Bootloader logo)
   LogoW = MaxLogoW;
   LogoH = (LogoW * 482) / 640;
 
@@ -285,7 +275,6 @@ RenderMenu (
 
   LogoCenterX = ScreenWidth / 2;
 
-  // Render dynamically scaled logo with alpha-blending
   GraphicsDrawLogo (
     LogoCenterX,
     LogoCenterY,
@@ -293,12 +282,10 @@ RenderMenu (
     LogoH
     );
 
-  // Render All Detected OS Options
   for (Index = 0; Index < mOsCount; Index++) {
     RenderMenuItem (Index, SelectedIndex == Index, ScreenWidth, ScreenHeight, Scale);
   }
 
-  // Render Footer Card
   FooterText = L"[UP/DOWN] Select Entry    [ENTER] Boot OS/Firmware    [F12/SETUP] BIOS";
   FooterWidth = StrLen (FooterText) * CharWidth + 24 * Scale;
   FooterHeight = CharHeight + 10 * Scale;
@@ -379,7 +366,6 @@ RenderCountdown (
   PillHeight = CharHeight + 12 * Scale;
   PillX = (ScreenWidth > PillWidth) ? (ScreenWidth - PillWidth) / 2 : 0;
 
-  // Restore wallpaper behind previous countdown
   GraphicsRestoreRegion (
     PillX - 2 * Scale,
     CountdownY - 2 * Scale,
@@ -410,7 +396,6 @@ RenderCountdown (
       );
   }
 
-  // Draw countdown card with TempleOS double border
   GraphicsFillRect (
     PillX,
     CountdownY,
@@ -572,7 +557,6 @@ UefiMain (
   UINTN EventIndex;
   KEY_ACTION KeyAction;
 
-  // Initialize global UEFI system pointers for freestanding build
   gST = SystemTable;
   gBS = SystemTable->BootServices;
   gRT = SystemTable->RuntimeServices;
@@ -593,7 +577,6 @@ UefiMain (
     return Status;
   }
 
-  // Scan all storage devices and partitions for installed OS bootloaders
   Status = OsScanAll (mOsEntries, MAX_OS_ENTRIES, &mOsCount);
   if (EFI_ERROR (Status) && mOsCount == 0) {
     DisplayError (L"No bootable operating systems found on any disk partition.");

@@ -6,4 +6,3 @@ EFIAPI
 FreePool (
   IN VOID *Buffer
   );
-

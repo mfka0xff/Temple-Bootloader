@@ -1,11 +1,7 @@
-# Universal HackBGRT-style UEFI Bootloader Uninstaller for Temple Bootloader
-# Safely restores original Windows Boot Manager
 
 $ErrorActionPreference = "Stop"
 
-Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "   TEMPLE BOOTLOADER - UNIVERSAL RESTORE / UNINSTALLER       " -ForegroundColor Yellow
-Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host ""
 
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
@@ -43,9 +39,7 @@ try {
     }
 
     Write-Host ""
-    Write-Host "============================================================" -ForegroundColor Green
     Write-Host "[SUCCESS] Stock Windows boot chain restored successfully!" -ForegroundColor Green
-    Write-Host "============================================================" -ForegroundColor Green
     Write-Host ""
 }
 finally {

@@ -15,16 +15,16 @@ EFI_BOOT_SERVICES    *gBS = NULL;
 EFI_SYSTEM_TABLE     *gST = NULL;
 EFI_RUNTIME_SERVICES *gRT = NULL;
 
-EFI_GUID gEfiGraphicsOutputProtocolGuid = 
+EFI_GUID gEfiGraphicsOutputProtocolGuid =
     { 0x9042A9DE, 0x23DC, 0x4A38, { 0x96, 0xFB, 0x7A, 0xDE, 0xD0, 0x80, 0x51, 0x6A } };
 
-EFI_GUID gEfiSimpleFileSystemProtocolGuid = 
+EFI_GUID gEfiSimpleFileSystemProtocolGuid =
     { 0x964E5B22, 0x6459, 0x11D2, { 0x8E, 0x39, 0x00, 0xA0, 0xC9, 0x69, 0x72, 0x3B } };
 
-EFI_GUID gEfiGlobalVariableGuid = 
+EFI_GUID gEfiGlobalVariableGuid =
     { 0x8BE4DF61, 0x93CA, 0x11D2, { 0xAA, 0x0D, 0x00, 0xE0, 0x98, 0x03, 0x2B, 0x8C } };
 
-EFI_GUID gEfiDevicePathProtocolGuid = 
+EFI_GUID gEfiDevicePathProtocolGuid =
     { 0x09576E91, 0x6D3F, 0x11D2, { 0x8E, 0x39, 0x00, 0xA0, 0xC9, 0x69, 0x72, 0x3B } };
 
 #pragma function(memcpy, memset)
@@ -179,7 +179,7 @@ EFI_DEVICE_PATH_PROTOCOL* EFIAPI FileDevicePath(IN EFI_HANDLE Device OPTIONAL, I
     if (Device != NULL) {
         gBS->HandleProtocol(Device, &gEfiDevicePathProtocolGuid, (void**)&devDp);
         if (devDp != NULL) {
-            devDpSize = GetDevicePathSize(devDp) - 4; // strip existing end node
+            devDpSize = GetDevicePathSize(devDp) - 4;
         }
     }
 
@@ -198,8 +198,8 @@ EFI_DEVICE_PATH_PROTOCOL* EFIAPI FileDevicePath(IN EFI_HANDLE Device OPTIONAL, I
     }
 
     FILEPATH_DEVICE_PATH *fileNode = (FILEPATH_DEVICE_PATH*)ptr;
-    fileNode->Type = 4; // MEDIA_DEVICE_PATH
-    fileNode->SubType = 4; // MEDIA_FILEPATH_DP
+    fileNode->Type = 4;
+    fileNode->SubType = 4;
     fileNode->Length[0] = (UINT8)(fnSize & 0xFF);
     fileNode->Length[1] = (UINT8)((fnSize >> 8) & 0xFF);
     memcpy(fileNode->PathName, FileName, fnChars * sizeof(CHAR16));

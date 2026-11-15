@@ -1,10 +1,7 @@
 @echo off
 setlocal enabledelayedexpansion
 
-echo ===================================================
 echo [Temple Bootloader] Building UEFI Bootloader
-echo In Memory of Terry A. Davis (Creator of TempleOS)
-echo ===================================================
 
 if not defined VCINSTALLDIR (
     if exist "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" (
@@ -74,9 +71,7 @@ del /q *.obj >nul 2>&1
 del /q *.bin >nul 2>&1
 
 echo.
-echo ===================================================
 echo [SUCCESS] BootMgr.efi built successfully!
 echo Binary size:
 dir "%ROOT_DIR%\BootMgr.efi" | findstr /i "BootMgr.efi"
 echo Output location: %ROOT_DIR%\BootMgr.efi
-echo ===================================================

@@ -1,7 +1,7 @@
 @echo off
 setlocal
 chcp 65001 >nul
-title Temple Bootloader - Universal Uninstaller (Stock Windows Restore)
+title Temple Bootloader - Installer
 
 net session >nul 2>&1
 if %errorLevel% neq 0 (
@@ -12,8 +12,8 @@ if %errorLevel% neq 0 (
 
 cd /d "%~dp0"
 
-echo [INFO] Restoring stock Windows bootloader...
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0..\ps\universal_clean.ps1"
+echo [INFO] Launching universal installation...
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0..\ps\install.ps1"
 
 echo.
 echo Press any key to exit...

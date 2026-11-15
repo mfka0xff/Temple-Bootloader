@@ -127,7 +127,6 @@ struct _EFI_SIMPLE_TEXT_INPUT_PROTOCOL {
     EFI_EVENT           WaitForKey;
 };
 
-// Graphics Output Protocol
 typedef struct {
     UINT8 Blue;
     UINT8 Green;
@@ -186,7 +185,6 @@ struct _EFI_GRAPHICS_OUTPUT_PROTOCOL {
     EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE*  Mode;
 };
 
-// Device Path Protocol
 #pragma pack(push, 1)
 typedef struct _EFI_DEVICE_PATH_PROTOCOL {
     UINT8 Type;
@@ -198,7 +196,6 @@ typedef struct _EFI_DEVICE_PATH_PROTOCOL {
 #define END_DEVICE_PATH_TYPE                 0x7f
 #define END_ENTIRE_DEVICE_PATH_SUBTYPE       0xff
 
-// File Protocol
 typedef struct _EFI_FILE_PROTOCOL EFI_FILE_PROTOCOL;
 typedef EFI_STATUS (EFIAPI *EFI_FILE_OPEN)(
     EFI_FILE_PROTOCOL *This,
@@ -234,7 +231,6 @@ struct _EFI_SIMPLE_FILE_SYSTEM_PROTOCOL {
     EFI_SIMPLE_FILE_SYSTEM_PROTOCOL_OPEN_VOLUME     OpenVolume;
 };
 
-// Loaded Image Protocol
 typedef struct {
     UINT32              Revision;
     EFI_HANDLE          ParentHandle;
@@ -251,7 +247,6 @@ typedef struct {
     void*               Unload;
 } EFI_LOADED_IMAGE_PROTOCOL;
 
-// Table Header
 typedef struct {
     UINT64 Signature;
     UINT32 Revision;
@@ -260,7 +255,6 @@ typedef struct {
     UINT32 Reserved;
 } EFI_TABLE_HEADER;
 
-// Timer Delay Types
 typedef enum {
     TimerCancel,
     TimerPeriodic,
@@ -291,11 +285,9 @@ typedef EFI_STATUS (EFIAPI *EFI_LOCATE_HANDLE_BUFFER)(EFI_LOCATE_SEARCH_TYPE Sea
 typedef EFI_STATUS (EFIAPI *EFI_LOCATE_PROTOCOL)(CONST EFI_GUID *Protocol, void *Registration, void **Interface);
 typedef EFI_STATUS (EFIAPI *EFI_CONNECT_CONTROLLER)(EFI_HANDLE ControllerHandle, EFI_HANDLE *DriverImageHandle, void *RemainingDevicePath, BOOLEAN Recursive);
 
-// Forward declarations
 typedef struct _EFI_SYSTEM_TABLE EFI_SYSTEM_TABLE;
 typedef struct _EFI_BOOT_SERVICES EFI_BOOT_SERVICES;
 
-// Boot Services
 struct _EFI_BOOT_SERVICES {
     EFI_TABLE_HEADER            Hdr;
     void*                       RaiseTPL;
@@ -343,7 +335,6 @@ struct _EFI_BOOT_SERVICES {
     void*                       SetMem;
 };
 
-// Reset Types
 typedef enum {
     EfiResetCold,
     EfiResetWarm,
@@ -370,7 +361,6 @@ typedef struct {
     EFI_RESET_SYSTEM            ResetSystem;
 } EFI_RUNTIME_SERVICES;
 
-// System Table
 struct _EFI_SYSTEM_TABLE {
     EFI_TABLE_HEADER                    Hdr;
     CHAR16*                             FirmwareVendor;

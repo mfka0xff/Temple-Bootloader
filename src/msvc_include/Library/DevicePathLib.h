@@ -7,4 +7,3 @@ FileDevicePath (
   IN EFI_HANDLE    Device OPTIONAL,
   IN CONST CHAR16  *FileName
   );
-

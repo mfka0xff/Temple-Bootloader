@@ -9,4 +9,3 @@ UnicodeSPrint (
   IN  CONST CHAR16  *FormatString,
   ...
   );
-

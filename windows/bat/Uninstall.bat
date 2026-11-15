@@ -1,7 +1,7 @@
 @echo off
 setlocal
 chcp 65001 >nul
-title Temple Bootloader - Universal Installer (HackBGRT Style)
+title Temple Bootloader - Uninstaller
 
 net session >nul 2>&1
 if %errorLevel% neq 0 (
@@ -12,8 +12,8 @@ if %errorLevel% neq 0 (
 
 cd /d "%~dp0"
 
-echo [INFO] Launching universal installation...
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0..\ps\universal_install.ps1"
+echo [INFO] Restoring stock Windows bootloader...
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0..\ps\uninstall.ps1"
 
 echo.
 echo Press any key to exit...

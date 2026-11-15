@@ -35,7 +35,6 @@ if (-not $imgPath) {
 
 $img = [System.Drawing.Bitmap]::FromFile($imgPath)
 
-# Fixed target dimensions preserving 640x482 (derived from 1189x896)
 $w = 640
 $h = 482
 Write-Host "Logo target dimensions: ${w}x${h} (source: $($img.Width)x$($img.Height))"
@@ -47,7 +46,6 @@ $g.DrawImage($img, 0, 0, $w, $h)
 $g.Dispose()
 $img.Dispose()
 
-# Extract 32-bit BGRA pixel data and chroma-key the TempleOS cyan background
 $bytes = New-Object byte[] ($w * $h * 4)
 $rect = New-Object System.Drawing.Rectangle(0, 0, $w, $h)
 $bmpData = $bmp.LockBits($rect, [System.Drawing.Imaging.ImageLockMode]::ReadOnly, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
@@ -55,28 +53,23 @@ $bmpData = $bmp.LockBits($rect, [System.Drawing.Imaging.ImageLockMode]::ReadOnly
 $bmp.UnlockBits($bmpData)
 $bmp.Dispose()
 
-# Process pixels: Format32bppArgb in byte array is [B, G, R, A]
 for ($i = 0; $i -lt $bytes.Length; $i += 4) {
     $b = [int]$bytes[$i + 0]
     $g = [int]$bytes[$i + 1]
     $r = [int]$bytes[$i + 2]
 
-    # Cyan background detection (R is low, G and B are high)
     $diffG = $g - $r
     $diffB = $b - $r
     $cyanDiff = [Math]::Min($diffG, $diffB)
 
     if ($cyanDiff -gt 90 -and $g -gt 150) {
-        # Pure cyan background -> completely transparent
         $bytes[$i + 3] = [byte]0
     } elseif ($cyanDiff -gt 50 -and $g -gt 140) {
-        # Anti-aliased transition edge -> smooth alpha ramp
         $alphaRatio = (90.0 - $cyanDiff) / 40.0
         if ($alphaRatio -lt 0) { $alphaRatio = 0 }
         if ($alphaRatio -gt 1) { $alphaRatio = 1 }
         $bytes[$i + 3] = [byte]([int]($alphaRatio * 255))
     } else {
-        # Logo artwork (sword, text, symbols) -> fully opaque
         $bytes[$i + 3] = [byte]255
     }
 }
@@ -104,25 +97,25 @@ function New-CoffObjectFile {
     $ms = New-Object System.IO.MemoryStream
     $bw = New-Object System.IO.BinaryWriter($ms)
 
-    $bw.Write([uint16]0x8664)          # Machine = AMD64
-    $bw.Write([uint16]1)               # NumberOfSections = 1
-    $bw.Write([uint32]0)               # TimeDateStamp = 0
-    $bw.Write([uint32]$symOffset)      # PointerToSymbolTable
-    $bw.Write([uint32]1)               # NumberOfSymbols = 1
-    $bw.Write([uint16]0)               # SizeOfOptionalHeader = 0
-    $bw.Write([uint16]0)               # Characteristics = 0
+    $bw.Write([uint16]0x8664)
+    $bw.Write([uint16]1)
+    $bw.Write([uint32]0)
+    $bw.Write([uint32]$symOffset)
+    $bw.Write([uint32]1)
+    $bw.Write([uint16]0)
+    $bw.Write([uint16]0)
 
     $secName = [System.Text.Encoding]::ASCII.GetBytes(".rdata`0`0")
-    $bw.Write($secName, 0, 8)          # Name
-    $bw.Write([uint32]0)               # VirtualSize = 0
-    $bw.Write([uint32]0)               # VirtualAddress = 0
-    $bw.Write([uint32]$dataLen)        # SizeOfRawData
-    $bw.Write([uint32]$dataOffset)     # PointerToRawData
-    $bw.Write([uint32]0)               # PointerToRelocations = 0
-    $bw.Write([uint32]0)               # PointerToLinenumbers = 0
-    $bw.Write([uint16]0)               # NumberOfRelocations = 0
-    $bw.Write([uint16]0)               # NumberOfLinenumbers = 0
-    $bw.Write([uint32]0x40500040)      # Initialized, Read-Only, 16-byte align
+    $bw.Write($secName, 0, 8)
+    $bw.Write([uint32]0)
+    $bw.Write([uint32]0)
+    $bw.Write([uint32]$dataLen)
+    $bw.Write([uint32]$dataOffset)
+    $bw.Write([uint32]0)
+    $bw.Write([uint32]0)
+    $bw.Write([uint16]0)
+    $bw.Write([uint16]0)
+    $bw.Write([uint32]0x40500040)
 
     $bw.Write($rawBytes, 0, $dataLen)
     for ($i = 0; $i -lt $pad; $i++) { $bw.Write([byte]0) }
@@ -139,7 +132,7 @@ function New-CoffObjectFile {
     $bw.Write([uint32]0)
     $bw.Write([int16]1)
     $bw.Write([uint16]0)
-    $bw.Write([byte]2)                 # External
+    $bw.Write([byte]2)
     $bw.Write([byte]0)
 
     if ($symBytes.Length -gt 8) {
@@ -156,7 +149,6 @@ function New-CoffObjectFile {
     $ms.Close()
     Write-Host "COFF Object generated: $OutputPath ($([math]::Round((Get-Item $OutputPath).Length / 1MB, 2)) MB)"
 
-    # Clean temporary raw bin file
     if (Test-Path $BinaryPath) {
         Remove-Item -Path $BinaryPath -Force -ErrorAction SilentlyContinue
     }

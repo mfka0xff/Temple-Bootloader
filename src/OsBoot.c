@@ -93,7 +93,7 @@ OsScanAll (
                   &HandleBuffer
                   );
   if (EFI_ERROR (Status)) {
-    // If scanning fails, still append Firmware Settings
+
     StrCpy (Entries[TotalFound].Name, L"Firmware Settings");
     Entries[TotalFound].Path[0] = 0;
     Entries[TotalFound].DeviceHandle = NULL;
@@ -123,12 +123,10 @@ OsScanAll (
         break;
       }
 
-      // If we already added this OS name on this specific partition, skip fallback paths
       if (HasDistroOnHandle (Entries, TotalFound, HandleBuffer[HandleIdx], mKnownProbes[ProbeIdx].Name)) {
         continue;
       }
 
-      // Check if file exists
       Status = RootDir->Open (
                           RootDir,
                           &BootFile,
@@ -142,9 +140,8 @@ OsScanAll (
 
       BootFile->Close (BootFile);
 
-      // Self-exclusion check for generic fallback (\EFI\BOOT\BOOTX64.EFI)
       if (StrCmp (mKnownProbes[ProbeIdx].Path, L"\\EFI\\BOOT\\BOOTX64.EFI") == 0) {
-        // If this partition has our dedicated BootMgr/TempleBoot directory, BOOTX64.EFI is either us or duplicate
+
         Status = RootDir->Open (
                             RootDir,
                             &SelfCheck,
@@ -169,13 +166,11 @@ OsScanAll (
           continue;
         }
 
-        // If Windows bootmgrfw is already on this partition, skip fallback BOOTX64.EFI
         if (HasDistroOnHandle (Entries, TotalFound, HandleBuffer[HandleIdx], L"Windows")) {
           continue;
         }
       }
 
-      // Add valid detected OS entry
       StrCpy (Entries[TotalFound].Name, mKnownProbes[ProbeIdx].Name);
       StrCpy (Entries[TotalFound].Path, mKnownProbes[ProbeIdx].Path);
       Entries[TotalFound].DeviceHandle = HandleBuffer[HandleIdx];
@@ -190,7 +185,6 @@ OsScanAll (
     FreePool (HandleBuffer);
   }
 
-  // Always append Firmware Settings as the last entry
   StrCpy (Entries[TotalFound].Name, L"Firmware Settings");
   Entries[TotalFound].Path[0] = 0;
   Entries[TotalFound].DeviceHandle = NULL;
@@ -248,7 +242,6 @@ OsLaunch (
     return Status;
   }
 
-  // Instant seamless transition: pure black fill & hide cursor (matches systemd-boot)
   GraphicsClear (mColorBlack);
 
   if (gST->ConOut != NULL) {
@@ -259,4 +252,3 @@ OsLaunch (
 
   return Status;
 }
-

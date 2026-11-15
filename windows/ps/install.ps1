@@ -1,22 +1,15 @@
-# Universal HackBGRT-style UEFI Bootloader Installer for Temple Bootloader
-# Works on 100% of UEFI motherboards (HP, Dell, Lenovo, ASUS, MSI, Gigabyte, Acer, VMs)
-# Does not require NVRAM write access.
 
 $ErrorActionPreference = "Stop"
 
-Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "   TEMPLE BOOTLOADER - UEFI INSTALLER    " -ForegroundColor Yellow
-Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host ""
 
-# 1. Administrator Privilege Check
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $isAdmin) {
     Write-Host "[ERROR] Administrator privileges required. Please run as Administrator." -ForegroundColor Red
     exit 1
 }
 
-# 2. Locate Source BootMgr.efi Binary
 $searchPaths = @(
     "$PSScriptRoot\..\..\BootMgr.efi",
     "$PSScriptRoot\..\BootMgr.efi",
@@ -39,7 +32,6 @@ if (-not $src) {
 
 Write-Host "[INFO] Source binary located: $src ($([math]::Round((Get-Item $src).Length / 1MB, 2)) MB)" -ForegroundColor Green
 
-# 3. Mount EFI System Partition (ESP) to Drive S:
 Write-Host "[INFO] Mounting EFI System Partition to drive S:..." -ForegroundColor Cyan
 mountvol S: /S 2>$null
 
@@ -60,7 +52,6 @@ try {
         exit 1
     }
 
-    # 4. Backup Original Windows Bootloader (HackBGRT Method)
     if (-not (Test-Path $backupFile)) {
         Write-Host "[INFO] Backing up original Windows Boot Manager..." -ForegroundColor Cyan
         Copy-Item -Path $targetFile -Destination $backupFile -Force
@@ -69,27 +60,22 @@ try {
         Write-Host "[INFO] Existing original backup detected: bootmgfw-original.efi preserved." -ForegroundColor Yellow
     }
 
-    # 5. Place Temple Bootloader Copy Under \EFI\TempleBoot
     if (-not (Test-Path $templeDir)) {
         New-Item -ItemType Directory -Path $templeDir -Force | Out-Null
     }
     Copy-Item -Path $src -Destination "$templeDir\BootMgr.efi" -Force
 
-    # 6. Replace bootmgfw.efi with Temple Bootloader
     Write-Host "[INFO] Installing Temple Bootloader to primary UEFI boot path..." -ForegroundColor Cyan
     Copy-Item -Path $src -Destination $targetFile -Force
 
     Write-Host ""
-    Write-Host "============================================================" -ForegroundColor Green
     Write-Host "[SUCCESS] Temple Bootloader installed successfully!" -ForegroundColor Green
-    Write-Host "============================================================" -ForegroundColor Green
     Write-Host " - Compatible with HP, Dell, Lenovo, ASUS, MSI, Gigabyte, Acer, and VMs." -ForegroundColor Gray
     Write-Host " - On next boot, Temple Bootloader will launch automatically." -ForegroundColor Gray
     Write-Host " - Selecting Windows will seamlessly chainload 'bootmgfw-original.efi'." -ForegroundColor Gray
     Write-Host ""
 }
 finally {
-    # 7. Unmount Drive S:
     mountvol S: /D 2>$null
     Write-Host "[INFO] Drive S: unmounted safely." -ForegroundColor Gray
 }

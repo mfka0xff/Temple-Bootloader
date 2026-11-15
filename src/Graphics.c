@@ -151,7 +151,6 @@ GraphicsPrepareWallpaper (
     return;
   }
 
-  // 16.16 fixed-point scaling factor to stretch/fit the wallpaper across the full screen
   StepX = ((UINT64)WALLPAPER_WIDTH << 16) / ScreenWidth;
   StepY = ((UINT64)WALLPAPER_HEIGHT << 16) / ScreenHeight;
 
@@ -373,7 +372,6 @@ GraphicsDrawLogo (
     return;
   }
 
-  // Allocate temporary blit buffer
   Status = gBS->AllocatePool (
                   EfiBootServicesData,
                   DrawW * DrawH * sizeof (EFI_GRAPHICS_OUTPUT_BLT_PIXEL),
@@ -383,7 +381,6 @@ GraphicsDrawLogo (
     return;
   }
 
-  // Copy wallpaper region as base (for alpha blending)
   if (mWallpaperBuffer != NULL) {
     for (Row = 0; Row < DrawH; Row++) {
       for (Col = 0; Col < DrawW; Col++) {
@@ -397,11 +394,9 @@ GraphicsDrawLogo (
     }
   }
 
-  // Fixed-point scaling from LOGO_WIDTH x LOGO_HEIGHT to TargetWidth x TargetHeight
   StepX = ((UINT64)LOGO_WIDTH << 16) / TargetWidth;
   StepY = ((UINT64)LOGO_HEIGHT << 16) / TargetHeight;
 
-  // Alpha-blend logo pixels onto the wallpaper base
   for (Row = 0; Row < DrawH; Row++) {
     SrcY = (UINTN)((Row * StepY) >> 16);
     if (SrcY >= LOGO_HEIGHT) {
@@ -438,7 +433,6 @@ GraphicsDrawLogo (
     }
   }
 
-  // Blit the composited region to screen
   mGop->Blt (
           mGop,
           BlitBuf,
@@ -569,13 +563,12 @@ GraphicsDrawRectOutline (
     return;
   }
 
-  // Top edge
   GraphicsFillRect (X, Y, Width, Thickness, Color);
-  // Bottom edge
+
   GraphicsFillRect (X, Y + Height - Thickness, Width, Thickness, Color);
-  // Left edge
+
   GraphicsFillRect (X, Y + Thickness, Thickness, Height - (Thickness * 2), Color);
-  // Right edge
+
   GraphicsFillRect (X + Width - Thickness, Y + Thickness, Thickness, Height - (Thickness * 2), Color);
 }
 
@@ -601,10 +594,8 @@ GraphicsDrawDoubleBorder (
     return;
   }
 
-  // Outer border
   GraphicsDrawRectOutline (X, Y, Width, Height, Thickness, Color);
 
-  // Inner border
   GraphicsDrawRectOutline (
     X + Thickness + Gap,
     Y + Thickness + Gap,
